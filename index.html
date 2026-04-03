@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBS | Muhammad Bin Saqib - Fragrance & Faith</title>
+    <meta name="description" content="Discover the best long-lasting perfumes at MBS. Shop our exclusive collection of premium fragrances for men and women at affordable prices. Enjoy free shipping today.">
+    <meta name="keywords" content="perfumes, maaz bin ayyub, fragrances, MBS perfumes, buy perfume online, islamic lifestyle">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Link External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+    
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <button onclick="toggleMobileMenu()" class="mobile-menu-btn">
+                <i class="fa fa-bars"></i>
+            </button>
+            
+            <div class="logo" onclick="showPage('home')">
+                <img src="logo.png" alt="MBS Logo">
+            </div>
+            
+            <nav class="nav-links">
+                <span onclick="showPage('home')" class="nav-link">Home</span>
+                <span onclick="goToShop('fragrances')" class="nav-link">Attars</span>
+                <span onclick="goToShop('imamaas')" class="nav-link">Imamaas</span>
+                <span onclick="goToShop('rugs')" class="nav-link">Salah Rugs</span>
+                <div class="dropdown">
+                    <span class="nav-link" style="display:flex; align-items:center;">Others <i class="fa fa-chevron-down" style="font-size:0.5rem; margin-left:5px;"></i></span>
+                    <div class="dropdown-content">
+                        <span class="dropdown-item" onclick="goToShop('counters')">Digital Counters</span>
+                        <span class="dropdown-item" onclick="goToShop('umrah')">Umrah Boxes</span>
+                        <span class="dropdown-item" onclick="goToShop('giftboxes')">Islamic Gift Boxes</span>
+                        <span class="dropdown-item" onclick="goToShop('tasbeeh')">Premium Tasbeeh</span>
+                    </div>
+                </div>
+                <span onclick="showPage('about')" class="nav-link">About Us</span>
+                <span onclick="showPage('contact')" class="nav-link">Contact</span>
+            </nav>
+
+            <div class="nav-actions">
+                <button onclick="toggleTheme()" class="theme-btn" title="Toggle Theme">
+                    <i class="theme-icon fa fa-moon"></i>
+                </button>
+                <button onclick="toggleCart()" class="cart-btn" title="Your Selection">
+                    <i class="fa fa-shopping-bag"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-header">
+            <img src="logo.png" alt="MBS Logo">
+            <button onclick="toggleMobileMenu()" class="close-mobile">&times;</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <span onclick="showPage('home')" class="mobile-link">Home <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('fragrances')" class="mobile-link">Attars <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('imamaas')" class="mobile-link">Imamaas <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('rugs')" class="mobile-link">Salah Rugs <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('counters')" class="mobile-link">Counters <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('umrah')" class="mobile-link">Umrah Boxes <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('giftboxes')" class="mobile-link">Gift Boxes <i class="fa fa-angle-right"></i></span>
+            <span onclick="goToShop('tasbeeh')" class="mobile-link">Tasbeeh <i class="fa fa-angle-right"></i></span>
+            <span onclick="showPage('about')" class="mobile-link">About Us <i class="fa fa-angle-right"></i></span>
+            <span onclick="showPage('contact')" class="mobile-link">Contact <i class="fa fa-angle-right"></i></span>
+            
+            <button onclick="toggleTheme(); toggleMobileMenu()" style="margin-top:2rem; padding: 1rem; border: 1px solid var(--gold-primary); font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; display:flex; align-items:center; justify-content:center; gap: 10px;">
+                <i class="theme-icon fa fa-moon"></i> Switch Theme
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar & Overlay -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h3 class="serif italic text-2xl text-gold">My Selection</h3>
+            <span class="cart-close" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items-container">
+            <!-- Items generated via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; opacity: 0.5;">Total Amount</span>
+                <span id="cart-total" class="text-gold font-bold text-xl">Rs. 0</span>
+            </div>
+            <button onclick="openCheckout()" class="btn-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal">
+        <div class="checkout-card">
+            <span onclick="closeCheckout()" style="position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; opacity: 0.5;">&times;</span>
+            <h3 class="serif italic text-4xl text-gold mb-8 text-center" style="margin-bottom: 2rem;">Order Details</h3>
+            <form onsubmit="handleFinalSubmit(event)">
+                <div class="form-group">
+                    <input type="text" id="cust-name" placeholder="FULL NAME" class="luxury-input" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="cust-city" placeholder="CITY" class="luxury-input" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="cust-address" placeholder="COMPLETE ADDRESS" class="luxury-input" rows="2" required></textarea>
+                </div>
+                
+                <div style="margin: 2rem 0;">
+                    <p style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; opacity: 0.5;">Payment Method</p>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="COD" onchange="togglePaymentMessage()" checked> COD
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Online" onchange="togglePaymentMessage()"> Online
+                        </label>
+                    </div>
+                    <div id="online-payment-msg" style="display: none; background: rgba(212, 175, 55, 0.1); border: 1px dashed var(--gold-primary); padding: 1rem; border-radius: 4px; margin-top: 1rem;">
+                        <p style="font-size: 0.75rem; font-weight: 500; color: var(--gold-primary); line-height: 1.5;"><strong style="font-weight: 700;">⚠️ Online Payment (Easypaisa)</strong><br>Please transfer the total amount to our Easypaisa account (which is the same as our WhatsApp number). After placing your order, you will be redirected to WhatsApp where you <strong style="font-weight: 700;">must</strong> share a screenshot of the payment receipt to confirm your order.</p>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Place Order via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <main id="home-page" class="page-node page-active">
+        <section class="hero-banner" id="hero-banner">
+            <h2 class="hero-title serif italic text-6xl reveal">Elegance Meets <br> The <span class="text-gold">Fragrance</span></h2>
+            <p class="hero-subtitle reveal">Muhammad Bin Saqib | Signature Collection</p>
+            <button onclick="goToShop('fragrances')" class="btn-primary reveal">Explore Catalog</button>
+        </section>
+    </main>
+
+    <!-- SHOP PAGE -->
+    <main id="shop-page" class="page-node pt-40 pb-24 section-margin">
+        <div class="container" id="shop-content">
+            <!-- Dynamic content injected here via JS -->
+        </div>
+    </main>
+
+    <!-- ABOUT PAGE -->
+    <main id="about-page" class="page-node section-margin">
+        <div class="container reveal">
+            <div class="about-header">
+                <h2 class="text-6xl serif italic text-gold">Our History</h2>
+                <div class="divider"></div>
+                <p class="uppercase tracking-widest text-sm font-bold opacity-50">Inspired by Seerah and Sunnah</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 class="serif">Muhammad Bin Saqib</h3>
+                    <h4>FOUNDER & CEO OF MBS</h4>
+                    <p>Dedicated to creating a premium luxury fragrance and contemporary Islamic lifestyle brand, beautifully aligning modern refinement with the principles of Seerah and Sunnah.</p>
+                    <p>Our goal is to bring exquisite quality directly to the hands of our beloved brothers and sisters, offering products that inspire spirituality and radiate elegance in daily life.</p>
+                    
+                    <button onclick="goToShop('fragrances')" class="btn-primary" style="margin-top: 2rem;">Discover Our Art</button>
+                </div>
+                <div class="about-img">
+                    <img src="ceo.jpeg" alt="Muhammad Bin Saqib - CEO">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CONTACT PAGE -->
+    <main id="contact-page" class="page-node section-margin">
+        <div class="container reveal">
+            <div class="about-header" style="margin-bottom: 4rem;">
+                <h2 class="text-6xl serif italic text-gold">Contact Us</h2>
+                <div class="divider"></div>
+                <p class="uppercase tracking-widest text-sm font-bold opacity-50">Get in Touch with MBS</p>
+            </div>
+            
+            <div class="contact-grid">
+                <!-- Info Column -->
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div class="contact-card whatsapp">
+                        <h3 class="serif italic text-2xl text-gold" style="margin-bottom: 1.5rem;">WhatsApp Support</h3>
+                        <a href="https://wa.me/923707107422" target="_blank" style="display: flex; align-items: center; gap: 1rem;">
+                            <i class="fab fa-whatsapp" style="font-size: 2.5rem; color: #25D366;"></i>
+                            <span style="font-size: 1.5rem; font-weight: 700; letter-spacing: 0.1em;">+92 370 7107422</span>
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card" style="border: none; padding: 2rem 1rem;">
+                        <div style="display: flex; gap: 1.5rem; margin-bottom: 2.5rem;">
+                            <i class="fa fa-envelope text-gold text-2xl"></i>
+                            <div>
+                                <h4 style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.5;">Email Address</h4>
+                                <p style="font-weight: 600; margin-top: 0.5rem;">mbsislamicaccessories@gmail.com</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1.5rem;">
+                            <i class="fa fa-map-marker-alt text-gold text-2xl"></i>
+                            <div>
+                                <h4 style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.5;">Our Location</h4>
+                                <a href="https://maps.app.goo.gl/CQzKdfCSbcFvJPnG8" target="_blank" style="font-weight: 600; margin-top: 0.5rem; display: inline-block; transition: color var(--trans-fast); line-height: 1.6;">Shop #2, Gulshanabad Adyala Road,<br>Askari 14 Rawalpindi, Pakistan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="contact-card">
+                    <h3 class="serif italic text-2xl" style="margin-bottom: 2rem;">Quick Message</h3>
+                    <form action="https://formspree.io/f/mkoqdyry" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="YOUR NAME" class="luxury-input" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="4" placeholder="HOW CAN WE HELP?" class="luxury-input" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="logo.png" alt="MBS Logo">
+                <p>Redefining Islamic luxury through spiritual heritage and modern elegance. Inspired by Seerah & Sunnah.</p>
+            </div>
+            
+            <div class="footer-col" style="padding-left: 10%;">
+                <h4 class="serif italic">Navigation</h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault(); showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); goToShop('fragrances')">Attars</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showPage('about')">Our Story</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 class="serif italic">Contact Info</h4>
+                <p style="margin-bottom: 1rem;"><strong style="color: var(--gold-primary);">A:</strong> Shop #2, Gulshanabad Adyala Road, Askari 14 Rawalpindi, Pakistan</p>
+                <p><strong style="color: var(--gold-primary);">P:</strong> +92 370 7107422</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4 class="serif italic">Social Presence</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1ArXGBZq2e/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/923707107422" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/mbs_islamic_accessories/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Muhammad Bin Saqib | Maaz Bin Ayyub.
+        </div>
+    </footer>
+
+    <!-- Link External Javascript -->
+    <script src="script.js"></script>
+</body>
+</html>
